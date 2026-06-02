@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+    <style>
+        table,th,td{
+            border: 2px solid black;
+        }
+    </style>
+</head>
+<body>
+    <h2>All Users</h2>
+
+<a href="/user/new">
+    <button>Add New User</button>
+</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th colspan="2">Actions</th>
+    </tr>
+
+    <% users.forEach((user) => { %>
+        <tr>
+            <td><%= user.id %></td>
+            <td><%= user.username %></td>
+            <td><%= user.email %></td>
+            <td>
+                <form action="/user/<%= user.id %>/edit">
+                    <button>Edit Username</button>
+                </form>
+            </td>
+            <td>    
+                <form action="/user/<%= user.id %>/delete" method="GET" style="display:inline;">
+                    <button>Delete User</button>
+                </form>
+            </td>
+        </tr>
+    <% }) %>
+</table>
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            <th>Email</th>
+        </tr>
+        <% for(user of users) {%>
+           <tr>
+              <td><%= user.id %></td>
+              <td><%= user.username %></td>
+              <td><%= user.email %></td>
+              <td>
+                <form method="get" action="/user/<%=user.id%>/edit">
+                <button>Edit username</button>
+                </form>
+              </td>
+           </tr>
+        <%}%>
+    </table>
+</body>
+</html>
+
